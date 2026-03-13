@@ -49,17 +49,15 @@ static int exec_filechooser(void *data, bool writing, bool multiple, bool direct
     }
 
     size_t num_lines = 0;
-    char cr;
-    do {
-        cr = getc(fp);
+    int cr;
+    while ((cr = getc(fp)) != EOF) {
         if (cr == '\n') {
             num_lines++;
         }
-        cr = getc(fp);
-        if (ferror(fp)) {
-            return 1;
-        }
-    } while (cr != EOF);
+    }
+    if (ferror(fp)) {
+        return 1;
+    }
     rewind(fp);
 
     if (num_lines == 0) {
